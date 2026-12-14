@@ -1,0 +1,63 @@
+/* Spend Yield Defteri — sade */
+:root {
+  --zemin: #f7f4ee;
+  --murekkep: #1c1916;
+  --soluk: #77706a;
+  --vurgu: #a63a2b;
+  --cizgi: #e2ddd4;
+
+  --serif: 'Newsreader Variable', Georgia, 'Times New Roman', serif;
+
+  --genis: 46rem;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--zemin);
+  color: var(--murekkep);
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  line-height: 1.7;
+  font-optical-sizing: auto;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+a { color: inherit; text-decoration-color: var(--cizgi); text-underline-offset: 0.22em; }
+a:hover { color: var(--vurgu); text-decoration-color: currentColor; }
+
+:focus-visible { outline: 2px solid var(--vurgu); outline-offset: 3px; }
+
+.kap { width: min(100% - 2.5rem, var(--genis)); margin-inline: auto; }
+
+.ust {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 2rem 0;
+}
+.ust__ad { font-weight: 600; text-decoration: none; letter-spacing: -0.01em; }
+.ust__ad:hover { color: inherit; }
+.ust nav { font-size: 0.95rem; color: var(--soluk); }
+
+.etiket {
+  margin: 0 0 1rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--soluk);
+}
+
+.altbilgi {
+  margin-top: 6rem;
+  padding: 2rem 0 3rem;
+  border-top: 1px solid var(--cizgi);
+  color: var(--soluk);
+  font-size: 0.9rem;
+}

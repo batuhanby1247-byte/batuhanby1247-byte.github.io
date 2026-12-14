@@ -1,0 +1,123 @@
+---
+import Base from '../layouts/Base.astro';
+
+type Yazi = {
+  url: string;
+  frontmatter: { baslik: string; ozet: string; sira: number; tarih: string; okuma: number };
+};
+
+const yazilar = Object.values(import.meta.glob<Yazi>('./yazilar/*.md', { eager: true })).sort(
+  (a, b) => a.frontmatter.sira - b.frontmatter.sira,
+);
+
+// Henüz yazılmamış, sırada bekleyen yazılar
+const yakinda = ['Python’dan mobil uygulamaya'];
+
+const yol = [
+  { zaman: 'Aralık 2024', metin: 'Bir kafede fiyat tablosu doldururken aklıma takılan soru.' },
+  { zaman: '2025', metin: 'Sessizce Python öğrenmek; ilk hesaplar ve düz HTML ile ilk ekran.' },
+  { zaman: 'Eylül 2026', metin: 'Fikrin bir mobil uygulama olarak yeniden planlanması.' },
+  { zaman: 'Aralık 2026', metin: 'Spend Yield’ın ilk sürümü, ardından 1.1 ve yeni tasarım dili.' },
+];
+
+const tarihYaz = (t: string) =>
+  new Date(t).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+
+<Base>
+  <main class="kap">
+    <section class="tanisma">
+      <figure>
+        <img
+          src="/foto/batuhan-bulvar.jpg"
+          alt="Batuhan, gece bir demir parmaklığın önünde kollarını kavuşturmuş, yukarıdaki Gazi Atatürk Bulvarı tabelasına bakıyor."
+          width="775"
+          height="776"
+          fetchpriority="high"
+        />
+      </figure>
+
+      <h1>Merhaba, ben Batuhan.</h1>
+      <p>
+        Ben Batuhan Berk Yıldız. Ekonometri okuyorum. Finans ve insan ilişkileri, yani paranın insanlar arasında nasıl
+        dolaştığı ve insanların para karşısında nasıl davrandığı, en çok ilgimi çeken iki alan.
+      </p>
+      <p>
+        Bu sayfayı, yaptığım işleri ve önümdeki yol haritasını adım adım paylaşmak için açtım. İlk yazıları her şeyin
+        başladığı yere, <strong>Spend Yield</strong>’a ayırıyorum.
+      </p>
+    </section>
+
+    <section id="yazilar" class="bolum">
+      <h2 class="etiket">Yazılar</h2>
+      <ul class="liste">
+        {
+          yazilar.map((y) => (
+            <li>
+              <a href={y.url}>{y.frontmatter.baslik}</a>
+              <span class="liste__ek">{tarihYaz(y.frontmatter.tarih)}</span>
+            </li>
+          ))
+        }
+        {
+          yakinda.map((b) => (
+            <li class="liste--yakinda">
+              <span>{b}</span>
+              <span class="liste__ek">Yakında</span>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="bolum">
+      <h2 class="etiket">Şimdiye kadar</h2>
+      <ul class="liste">
+        {
+          yol.map((d) => (
+            <li>
+              <span>{d.metin}</span>
+              <span class="liste__ek">{d.zaman}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+  </main>
+</Base>
+
+<style>
+  .tanisma { padding: 1rem 0 2rem; }
+  figure { margin: 0 0 2.5rem; }
+  figure img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: 50% 45%;
+    border-radius: 6px;
+  }
+  h1 {
+    margin: 0 0 1.25rem;
+    font-size: clamp(2.2rem, 6vw, 3.2rem);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+  }
+  .tanisma p { margin: 0 0 1em; }
+
+  .bolum { margin-top: 3.5rem; }
+
+  .liste { list-style: none; margin: 0; padding: 0; }
+  .liste li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1.5rem;
+    padding: 0.85rem 0;
+    border-top: 1px solid var(--cizgi);
+  }
+  .liste li:last-child { border-bottom: 1px solid var(--cizgi); }
+  .liste a { text-decoration: none; font-size: 1.2rem; }
+  .liste__ek { flex-shrink: 0; color: var(--soluk); font-size: 0.9rem; }
+  .liste--yakinda { color: var(--soluk); }
+</style>

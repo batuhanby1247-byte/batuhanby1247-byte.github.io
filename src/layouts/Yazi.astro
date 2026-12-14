@@ -1,0 +1,77 @@
+---
+import Base from './Base.astro';
+
+const { frontmatter } = Astro.props;
+const tarih = new Date(frontmatter.tarih).toLocaleDateString('tr-TR', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+});
+---
+
+<Base baslik={`${frontmatter.baslik} · Spend Yield Defteri`} aciklama={frontmatter.ozet}>
+  <main class="kap">
+    <article>
+      <header class="yazi-basi">
+        <p class="etiket">{tarih} · {frontmatter.okuma} dk okuma</p>
+        <h1>{frontmatter.baslik}</h1>
+        <p class="ozet">{frontmatter.ozet}</p>
+      </header>
+
+      <div class="yazi">
+        <slot />
+      </div>
+
+      <p class="geri"><a href="/">← Tüm yazılar</a></p>
+    </article>
+  </main>
+</Base>
+
+<style>
+  .yazi-basi { padding: 2rem 0 1rem; }
+  h1 {
+    margin: 0 0 1rem;
+    font-size: clamp(2.1rem, 5.5vw, 3rem);
+    font-weight: 500;
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+  .ozet { margin: 0; font-size: 1.25rem; line-height: 1.5; color: var(--soluk); font-style: italic; }
+
+  .yazi { padding-top: 1.5rem; font-size: 1.2rem; line-height: 1.75; }
+  .yazi :global(p) { margin: 0 0 1.3em; text-wrap: pretty; }
+  .yazi :global(h2) {
+    margin: 2.4em 0 0.6em;
+    font-size: 1.45rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+  }
+  .yazi :global(strong) { font-weight: 600; }
+  .yazi :global(blockquote) {
+    margin: 2em 0;
+    padding-left: 1.25rem;
+    border-left: 2px solid var(--vurgu);
+  }
+  .yazi :global(blockquote p) { margin: 0; font-size: 1.45rem; line-height: 1.4; font-style: italic; }
+  .yazi :global(figure) { margin: 2.5em 0; }
+  .yazi :global(figure img) { border-radius: 6px; }
+  /* dikey fotoğrafı ekran kısmına odaklayarak kırp */
+  .yazi :global(img.kirpik) { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 36%; }
+  .yazi :global(.foto-yeri) {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 4 / 3;
+    border: 1px dashed var(--soluk);
+    border-radius: 6px;
+    color: var(--soluk);
+    text-align: center;
+    padding: 1.5rem;
+    font-size: 0.95rem;
+  }
+  .yazi :global(figcaption) { margin-top: 0.6rem; font-size: 0.95rem; color: var(--soluk); }
+  .yazi :global(hr) { border: 0; border-top: 1px solid var(--cizgi); margin: 3em 0; }
+
+  .geri { margin-top: 3rem; }
+</style>

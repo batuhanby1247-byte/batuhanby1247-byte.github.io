@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://batuhanby1247-byte.github.io/sitemap-index.xml

@@ -30,4 +30,4 @@ npm run dev     # http://localhost:4321
 
 Site GitHub Pages'te: https://batuhanby1247-byte.github.io
 
-Güncellemek için değişiklikleri GitHub Desktop'ta **Commit** + **Push** et; site 1–2 dakikada kendiliğinden güncellenir.
+Güncellemek için: değişiklikleri yap, sonra `npm run yayinla` çalıştır (site 1–2 dakikada güncellenir). Kaynak dosyaları yedeklemek için ayrıca GitHub Desktop'ta **Commit** + **Push** et.
